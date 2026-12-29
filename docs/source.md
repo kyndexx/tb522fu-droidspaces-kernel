@@ -12,15 +12,17 @@ To check both hashes offline, run
 `python3 -B scripts/package.py verify-release PATH_TO_BOOT_IMG`
 with the path to the downloaded image.
 
-## Source archive
+## Kernel tree and source archive
 
-For the full kernel tree, unpack `kernel-source-v1.0.0.tar.xz` on a
-case-sensitive Linux filesystem. GitHub's automatic snapshots contain
-only the build recipe.
+Browse the [source branch](https://github.com/kyndexx/tb522fu-droidspaces-kernel/tree/source) or review the [TB522FU changes](https://github.com/kyndexx/tb522fu-droidspaces-kernel/commit/7c908b88745dec9ae221d54d6b75cbccca7bc503) against Google GKI 6.6.139.
+The branch root matches the `source/` directory in
+[kernel-source-v1.0.0.tar.xz](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/kernel-source-v1.0.0.tar.xz).
+Unpack the archive on a case-sensitive Linux filesystem. GitHub’s automatic
+archives for the `v1.0.0` tag contain the build recipe only.
 
-The scripts build from `work/src/`. The separate snapshot in `source/`
-already includes the SYSVIPC patch. Edits to that snapshot do not affect
-the build.
+The published tree already includes the SYSVIPC patch. The build scripts
+sync a separate tree in `work/src/` and apply the patch there when building
+the device kernel.
 
 | Path under `source/` | Contents |
 | --- | --- |
@@ -45,8 +47,8 @@ The archive omits two unrelated test files, the x86 SGX self-test key
 Use an x86_64 Linux host with network access, Bash, Git, Python 3.10 or
 later, Android Repo and OpenSSL. See the [AOSP build guide](https://source.android.com/docs/setup/build/building-kernels).
 
-Run from the repository or extracted archive root. Replace `pair` with
-`candidate` to build only the patched kernel.
+Run the commands below from the root of the `main` branch or the extracted
+archive. Replace `pair` with `candidate` to build only the patched kernel.
 
 ```sh
 python3 -B scripts/prepare.py --fetch

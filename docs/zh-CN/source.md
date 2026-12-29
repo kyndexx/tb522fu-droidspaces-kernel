@@ -15,11 +15,12 @@ v1.0.0 的 96 MiB 启动镜像使用开发密钥签名，已在国行联想拯�
 python3 -B scripts/package.py verify-release PATH_TO_BOOT_IMG
 ```
 
-## 源码包
+## 源码树与源码包
 
-完整内核源码见 `kernel-source-v1.0.0.tar.xz`，需在区分文件名大小写的 Linux 文件系统上解压。GitHub 自动生成的快照只包含构建脚本、清单和补丁等仓库文件。
+在 [source 分支](https://github.com/kyndexx/tb522fu-droidspaces-kernel/tree/source)浏览内核源码，或查看 [TB522FU 相对 Google GKI 6.6.139 的改动](https://github.com/kyndexx/tb522fu-droidspaces-kernel/commit/7c908b88745dec9ae221d54d6b75cbccca7bc503)。
+分支根目录与 [kernel-source-v1.0.0.tar.xz](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/kernel-source-v1.0.0.tar.xz) 里的 `source/` 目录一致。请在区分文件名大小写的 Linux 文件系统上解压。GitHub 为 `v1.0.0` 标签自动生成的压缩包只包含构建脚本、清单和补丁等仓库文件。
 
-构建脚本使用 `work/src/` 下的源码。包内的 `source/` 是已应用 SYSVIPC 补丁的独立快照，修改后不影响构建。
+公开的源码树已包含 SYSVIPC 补丁。构建脚本会另行同步源码到 `work/src/`，编译适配版时在该目录应用补丁。
 
 | `source/` 下的路径 | 内容 |
 | --- | --- |
@@ -39,7 +40,7 @@ Kleaf 的 `sysroot` 和 `cxx_extractor` 链接指向的预编译工具只在同�
 
 构建需要联网的 x86_64 Linux 主机、Bash、Git、Python 3.10 或更高版本、Android Repo 和 OpenSSL。环境配置见 [AOSP 内核构建指南](https://source.android.com/docs/setup/build/building-kernels)。
 
-在仓库或解压后的源码包根目录执行。只编译适配版时，将 `pair` 换成 `candidate`。
+在 `main` 分支的仓库根目录或解压后的源码包根目录执行。只编译适配版时，将 `pair` 换成 `candidate`。
 
 ```sh
 python3 -B scripts/prepare.py --fetch

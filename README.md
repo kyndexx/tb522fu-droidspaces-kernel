@@ -16,17 +16,23 @@ Tested with Fedora 45 and KDE Plasma.
 
 ## Download and installation
 
-[v1.0.0](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/tag/v1.0.0) · [Boot image (96 MiB)](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/boot-tb522fu-6.6.139-v1.0.0.img) · [SHA256SUMS](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/SHA256SUMS) · [Full kernel source](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/kernel-source-v1.0.0.tar.xz)
+[v1.0.0](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/tag/v1.0.0) · [Boot image (96 MiB)](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/boot-tb522fu-6.6.139-v1.0.0.img) · [SHA256SUMS](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/SHA256SUMS) · [Kernel source (.tar.xz)](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/kernel-source-v1.0.0.tar.xz)
 
 The boot image does not include root. Install Droidspaces, the Linux
-distribution and the desktop environment separately. For the complete
-kernel tree, use the `.tar.xz` archive linked above.
+distribution and the desktop environment separately.
 
 - Use only with the firmware listed above. Only slot B was tested. If slot A is active, do not flash or switch slots.
 - The image uses development keys. Keep the bootloader unlocked.
 - Recovery and Android share the kernel in `boot`. Back up the stock image and personal data and prepare a recovery method that works without the kernel.
 
 [Backup and recovery](docs/recovery.md) · [Installation](docs/installation.md) · [Compatibility and known issues](docs/compatibility.md)
+
+## Kernel source
+
+The [source branch](https://github.com/kyndexx/tb522fu-droidspaces-kernel/tree/source) contains the kernel tree for v1.0.0, based on Google GKI 6.6.139.
+The [TB522FU commit](https://github.com/kyndexx/tb522fu-droidspaces-kernel/commit/7c908b88745dec9ae221d54d6b75cbccca7bc503) shows all four files changed for this device.
+
+Build scripts, the tested kernel configuration and documentation are on `main`.
 
 ## Kernel changes
 

@@ -15,15 +15,21 @@
 
 ## 下载与安装
 
-[v1.0.0](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/tag/v1.0.0) · [启动镜像（96 MiB）](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/boot-tb522fu-6.6.139-v1.0.0.img) · [SHA256SUMS](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/SHA256SUMS) · [完整内核源码](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/kernel-source-v1.0.0.tar.xz)
+[v1.0.0](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/tag/v1.0.0) · [启动镜像（96 MiB）](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/boot-tb522fu-6.6.139-v1.0.0.img) · [SHA256SUMS](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/SHA256SUMS) · [内核源码包（.tar.xz）](https://github.com/kyndexx/tb522fu-droidspaces-kernel/releases/download/v1.0.0/kernel-source-v1.0.0.tar.xz)
 
-启动镜像未集成 Root。Droidspaces、Linux 发行版和桌面环境需另行安装。完整内核源码请下载上方的 `.tar.xz` 文件。
+启动镜像未集成 Root。Droidspaces、Linux 发行版和桌面环境需另行安装。
 
 - 仅适用于上表固件，实测槽位为 B。当前为 A 槽时请勿刷写或切槽。
 - 镜像使用开发密钥签名，Bootloader 需保持解锁。
 - Recovery 与 Android 共用 `boot` 中的内核。刷写前先备份原厂镜像和个人数据，准备独立的恢复方式。
 
 [备份与恢复](docs/zh-CN/recovery.md) · [安装步骤](docs/zh-CN/installation.md) · [兼容性与已知问题](docs/zh-CN/compatibility.md)
+
+## 内核源码
+
+[source 分支](https://github.com/kyndexx/tb522fu-droidspaces-kernel/tree/source)提供 v1.0.0 对应的内核源码，基于 Google GKI 6.6.139。四个文件的具体改动见 [TB522FU 适配提交](https://github.com/kyndexx/tb522fu-droidspaces-kernel/commit/7c908b88745dec9ae221d54d6b75cbccca7bc503)。
+
+构建脚本、实测内核配置和文档在 `main` 分支维护。
 
 ## 内核改动
 
