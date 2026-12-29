@@ -1,0 +1,27 @@
+{
+  "build": 16023396,
+  "release": "6.6.139-android15-8-g5d4cdf2ffe45-ab16023396-4k",
+  "common": "5d4cdf2ffe450963010006be4b2f07e51702995b",
+  "kleaf": "f71dbd37ecb1a45fadbcce80d1beeb5fb1833166",
+  "clang": "r510928",
+  "urls": {
+    "ci": "https://ci.android.com/builds/submitted/16023396/kernel_aarch64/latest/raw/",
+    "common": "https://raw.githubusercontent.com/aosp-mirror/kernel_common/5d4cdf2ffe450963010006be4b2f07e51702995b/",
+    "upstream-678.patch": "https://raw.githubusercontent.com/ravindu644/Droidspaces-OSS/v7.6.0/Documentation/resources/kernel-patches/GKI/below-kernel-6.12/001.GKI-below-6.12-fix_sysvipc_kabi_6_7_8.patch"
+  },
+  "sha256": {
+    "manifest_16023396.xml": "c13991ebeac2358910ad72a7316ef7d2c1dae0172fe1ede320a7fc6c1a703cf3",
+    "Image": "d1fdadaf8a270a6a64585f2d8ba50a5b8c2f67a5962dbc6d51417bf969435e2b",
+    "kernel_aarch64_Module.symvers": "5b6d315e7e0873411c73fb6549d3fa314f7eff5a923b15a58abc0773dd45fc8b",
+    "vmlinux.btf": "7ce9f949af61faa4bc4a98b5143272489f8efdb657ee881c87cc5402328043f0",
+    "common/include/linux/sched.h": "498a95471b856c03e2332999e755a8d9da8ac678a4fe06fa43e318474f9006b2",
+    "upstream-678.patch": "47fc945b2d73d9737d56c0f1c3a74cda0a95c30f9dc1b1abe546fa48940c4460",
+    "stock.config": "4f1cf13d666675fe2e8104a3eb262886750775f22d7154bb7cdad5b195f22866",
+    "tested.config": "0088d7d48dd562af143205a7ae5b2766c70672c34409822bfd1de6392219e532",
+    "stock-gki-module.der": "3aa0179c678921b77fde02a9e1bf9baf2bd5e2a24fc52fb3aae3a936305d7a9a",
+    "stock-gki-module.pem": "8d309bb587a657a4f1c3eb90eb6a005f13b9ea661801c39309febcb19633cc50",
+    "tb522fu_defconfig": "0b88978278dbdcdbd14f713698ab1e8080095b4b59762e8966e14578d5aca604",
+    "tb522fu-sysvipc.patch": "82c50485616d72b317a74f03f203f6141d72d60e935e100976f12390b0e91fa5",
+    "patched/include/linux/sched.h": "ad6b49007793b5b7c4635435353518a628266d9aa47929620b9dc8ab58825f5b"
+  }
+}

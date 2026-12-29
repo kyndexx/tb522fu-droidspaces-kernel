@@ -1,0 +1,38 @@
+name: Kernel inputs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check Python and Bash syntax
+        run: |
+          python3 -m compileall -q scripts
+          bash -n scripts/build.sh
+      - name: Match the release to the pinned GKI build
+        working-directory: scripts
+        run: |
+          python3 -B - <<'PY'
+          from prepare import LOCK, MANIFEST, require
+          from package import RELEASE
+          build = LOCK["build"]
+          require(MANIFEST.name == f"manifest_{build}.xml", "Unexpected manifest")
+          require(LOCK["urls"]["ci"].endswith(f"/{build}/kernel_aarch64/latest/raw/"), "Wrong CI build")
+          require(LOCK["urls"]["common"].endswith(f"/{LOCK['common']}/"), "Wrong kernel commit")
+          require(LOCK["release"].replace(f"-ab{build}-", "-dirty-") == RELEASE, "Release mismatch")
+          PY
+      - name: Verify 34 project pins, both configs and an exact patch round trip
+        run: python3 -B scripts/prepare.py --fetch --patch-only
